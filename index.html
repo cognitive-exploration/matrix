@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>探索マトリクス</title>
+    <meta name="description" content="様相 S01–S12 × 認知操作 C01–C16 の探索マトリクス。暗記と全探索のための地図。" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cg fill='%23fff'%3E%3Crect x='7' y='7' width='5' height='5' rx='1'/%3E%3Crect x='14' y='7' width='5' height='5' rx='1' opacity='.55'/%3E%3Crect x='21' y='7' width='5' height='5' rx='1' opacity='.3'/%3E%3Crect x='7' y='14' width='5' height='5' rx='1' opacity='.55'/%3E%3Crect x='14' y='14' width='5' height='5' rx='1'/%3E%3Crect x='21' y='14' width='5' height='5' rx='1' opacity='.55'/%3E%3Crect x='7' y='21' width='5' height='5' rx='1' opacity='.3'/%3E%3Crect x='14' y='21' width='5' height='5' rx='1' opacity='.55'/%3E%3Crect x='21' y='21' width='5' height='5' rx='1'/%3E%3C/g%3E%3C/svg%3E" />
+    <script>
+      try { const t = localStorage.getItem('cem-theme'); if (t) document.documentElement.dataset.theme = t; } catch {}
+    </script>
+  </head>
+  <body>
+    <header class="bar">
+      <a class="brand" href="#" aria-label="探索マトリクス（地図の全体へ）">
+        <span class="logo" aria-hidden="true"></span>
+        <span class="brand-text"><b>探索マトリクス</b><small id="meta"></small></span>
+      </a>
+      <div class="tabs" role="tablist" aria-label="表示">
+        <button role="tab" data-view="map" aria-selected="true">地図</button>
+        <button role="tab" data-view="memory" aria-selected="false">暗記マップ</button>
+      </div>
+      <div class="tools">
+        <span class="progress" id="progress" title="開いたセルの数（この端末に保存）"></span>
+        <button class="icon" id="btn-search" title="検索（/）" aria-label="検索"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><kbd>/</kbd></button>
+        <button class="icon" id="btn-random" title="ランダムなセル（R）" aria-label="ランダムなセル"><svg viewBox="0 0 24 24"><path d="M3 7h3.5c2 0 3.2 1 4.3 2.7l2.4 4.6c1.1 1.7 2.3 2.7 4.3 2.7H21"/><path d="M3 17h3.5c1.4 0 2.4-.5 3.2-1.4M14.3 8.4C15.1 7.5 16.1 7 17.5 7H21"/><path d="m18 4 3 3-3 3M18 14l3 3-3 3"/></svg></button>
+        <button class="icon" id="btn-theme" title="明暗の切り替え" aria-label="明暗の切り替え"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg></button>
+      </div>
+    </header>
+
+    <main id="app">
+      <section id="view-map" class="view" aria-label="様相 × 認知操作の地図">
+        <div class="viewport" id="viewport"><div class="world" id="world"></div></div>
+        <div class="hud">
+          <button id="btn-fit" class="chip">⟲ 全体</button>
+          <span class="hint">ドラッグ：移動 · スクロール：拡大 · 矢印：セル移動 · R：ランダム</span>
+        </div>
+        <div class="legend" id="legend"></div>
+      </section>
+
+      <section id="view-memory" class="view" hidden aria-label="暗記マップ">
+        <div class="memory">
+          <div class="memory-head">
+            <p>固定された配置を頭に置くと、任意の位置へ意識的にアクセスできる。ラベルを隠して位置を思い出してみよう。</p>
+            <label class="switch"><input type="checkbox" id="hide-labels" /> <span>ラベルを隠す</span> <kbd>H</kbd></label>
+          </div>
+          <div class="maps">
+            <figure class="mapfig"><figcaption>Map A　様相 <small>3×4（仮置き・OI-012）</small></figcaption><div class="mapgrid a" id="map-a"></div></figure>
+            <figure class="mapfig"><figcaption>Map B　認知操作 <small>4×4</small></figcaption><div class="mapgrid b" id="map-b"></div></figure>
+          </div>
+        </div>
+      </section>
+
+      <aside id="panel" class="panel" aria-live="polite" hidden>
+        <div class="panel-top">
+          <div id="panel-crumbs" class="crumbs"></div>
+          <div class="panel-actions">
+            <button class="chip" id="btn-copy" title="このページへのリンクをコピー">リンク</button>
+            <button class="chip" id="btn-close" title="閉じる（Esc）">Esc</button>
+          </div>
+        </div>
+        <div id="panel-body" class="panel-body"></div>
+      </aside>
+    </main>
+
+    <div id="search" class="search" hidden>
+      <div class="search-box" role="dialog" aria-label="検索">
+        <input id="q" type="search" placeholder="様相・中分類・操作・下位パターン・例を検索…" autocomplete="off" spellcheck="false" />
+        <ul id="results" class="results" role="listbox"></ul>
+        <div class="search-foot"><span>↑↓ 選択 · Enter 開く · Esc 閉じる</span><span id="search-count"></span></div>
+      </div>
+    </div>
+    <div id="toast" class="toast" role="status"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
