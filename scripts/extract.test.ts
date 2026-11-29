@@ -10,9 +10,9 @@ describe('catalog.json', () => {
     expect(subs(catalog.aspects)).toBe(88);
   });
 
-  it('認知操作は16・下位パターンは142', () => {
+  it('認知操作は16・下位パターンは143', () => {
     expect(catalog.operations).toHaveLength(16);
-    expect(subs(catalog.operations)).toBe(142);
+    expect(subs(catalog.operations)).toBe(143);
   });
 
   it('Map B は4行×4列で、各操作が一つの位置を持つ', () => {

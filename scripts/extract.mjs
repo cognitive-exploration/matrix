@@ -53,7 +53,7 @@ export function parseOperations(md) {
     if (!g) throw new Error(`Map B にない操作: ${id}`);
     return { id, name, question, io, requires, group: g.row, col: g.ops.indexOf(id) + 1, subs: [] };
   });
-  for (const [id, name, example] of rows(section(md, '### 1.3 下位パターン（142）'), /^C\d\d\.\d\d$/)) {
+  for (const [id, name, example] of rows(section(md, md.match(/^### 1\.3 下位パターン（\d+）$/m)?.[0] ?? '### 1.3 下位パターン'), /^C\d\d\.\d\d$/)) {
     const parent = ops.find((o) => o.id === id.slice(0, 3));
     if (!parent) throw new Error(`親のない下位パターン: ${id}`);
     parent.subs.push({ id, name, example: strip(example) });
