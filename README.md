@@ -13,10 +13,10 @@ Cognitive Exploration Lab の仕様を「分厚い参考書」とみなし、そ
 
 ## データ
 
-`src/data/catalog.json` は仕様（`cognitive-exploration-lab/spec/catalogs/aspects.md`・`cognitive-operations.md`）から生成する。仕様が正本で、このファイルは手で編集しない。
+`src/data/catalog.json` は仕様（`lab/spec/catalogs/aspects.md`・`cognitive-operations.md`）から生成する。仕様が正本で、このファイルは手で編集しない。
 
 ```bash
-pnpm sync   # ../cognitive-exploration-lab/spec から作り直す（別の場所なら引数で spec のパスを渡す）
+pnpm sync   # ../lab/spec から作り直す（別の場所なら引数で spec のパスを渡す）
 pnpm test   # 件数（様相12・中分類88・操作16・下位パターン143）を確かめる
 ```
 

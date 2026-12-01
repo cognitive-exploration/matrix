@@ -1,4 +1,4 @@
-// 仕様（cognitive-exploration-lab/spec/catalogs）の表から catalog.json を作る。
+// 仕様（lab/spec/catalogs）の表から catalog.json を作る。
 // 仕様が正本。仕様を変えたら `pnpm sync` で作り直してコミットする。
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { execSync } from 'node:child_process';
@@ -62,7 +62,7 @@ export function parseOperations(md) {
 }
 
 function main() {
-  const specDir = resolve(process.argv[2] ?? resolve(here, '../../cognitive-exploration-lab/spec'));
+  const specDir = resolve(process.argv[2] ?? resolve(here, '../../lab/spec'));
   const aspectsPath = resolve(specDir, 'catalogs/aspects.md');
   const opsPath = resolve(specDir, 'catalogs/cognitive-operations.md');
   if (!existsSync(aspectsPath)) throw new Error(`仕様が見つからない: ${aspectsPath}`);
